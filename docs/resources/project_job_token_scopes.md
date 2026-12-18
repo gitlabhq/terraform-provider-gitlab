@@ -8,6 +8,7 @@ description: |-
   which allows this resource to be used as an explicit deny.
   ~> Conflicts with the use of gitlab_project_job_token_scope when used on the same project. Use one or the other to ensure the desired state.
   ~> If the enabled property is false, any project or group will be allowed regardless of the given allowlist attributes.
+  ~> Conflicts with the use of gitlab_project_fine_grained_token_scope when used on the same project, because this resource removes any entry not in its sets and does not manage fine-grained permissions.
   Upstream API: GitLab REST API docs https://docs.gitlab.com/api/project_job_token_scopes/
 ---
 
@@ -20,6 +21,8 @@ which allows this resource to be used as an explicit deny.
 ~> Conflicts with the use of `gitlab_project_job_token_scope` when used on the same project. Use one or the other to ensure the desired state.
 
 ~> If the `enabled` property is false, any project or group will be allowed regardless of the given allowlist attributes.
+
+~> Conflicts with the use of `gitlab_project_fine_grained_token_scope` when used on the same project, because this resource removes any entry not in its sets and does not manage fine-grained permissions.
 
 **Upstream API**: [GitLab REST API docs](https://docs.gitlab.com/api/project_job_token_scopes/)
 

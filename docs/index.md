@@ -109,5 +109,5 @@ resource "gitlab_project" "sample_group_project" {
 - `enable_auto_ci_support` (Boolean) If automatic CI support should be enabled or not. This only works when not providing a token.
 - `headers` (Map of String) A map of headers to append to all API request to the GitLab instance.
 - `insecure` (Boolean) When set to true this disables SSL verification of the connection to the GitLab instance.
-- `retries` (Number) The number of retries to execute when receiving a 429 Rate Limit error. Each retry will exponentially back off.
+- `retries` (Number) The number of retries to execute when receiving a 429 Rate Limit error. Each retry will obey the `Retry-After` header. Tune timeouts using the meta `timeouts` block where available.
 - `token` (String, Sensitive) The OAuth2 Token, Project, Group, Personal Access Token or CI Job Token used to connect to GitLab. The OAuth method is used in this provider for authentication (using Bearer authorization token). See https://docs.gitlab.com/api/#authentication for details. It may be sourced from the `GITLAB_TOKEN` environment variable.

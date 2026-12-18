@@ -50,7 +50,7 @@ resource "gitlab_project_secure_file" "this" {
 - `checksum_algorithm` (String) The checksum algorithm used
 - `created_at` (String) The time the secure file was uploaded
 - `expires_at` (String) The time the secure file will expire
-- `id` (String) The ID of this Terraform resource. In the format `<project:id>
+- `id` (String) The ID of this Terraform resource. In the format `<project:id>`
 - `secure_file_id` (Number) The id of the secure file in gitlab
 
 ## Import

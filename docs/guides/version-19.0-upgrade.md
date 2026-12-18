@@ -163,6 +163,7 @@ Becomes:
       {
         access_level = "developer"
       }
+    ]
   }
 ```
 

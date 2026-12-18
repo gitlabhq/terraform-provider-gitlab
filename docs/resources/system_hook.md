@@ -4,12 +4,15 @@ page_title: "gitlab_system_hook Resource - terraform-provider-gitlab"
 subcategory: ""
 description: |-
   The gitlab_system_hook resource manages the lifecycle of a system hook.
+  Use token_wo and signing_token_wo with an ephemeral input, together with token_wo_version and signing_token_wo_version, to keep the hook secrets out of Terraform plan and state. Write-only arguments require Terraform 1.11 or later. Change the version marker to update the value; changes to the value alone do not produce a plan difference. Every update sends the configured value, including updates to other attributes when the version marker is unchanged.
   Upstream API: GitLab REST API docs https://docs.gitlab.com/api/system_hooks/
 ---
 
 # gitlab_system_hook (Resource)
 
 The `gitlab_system_hook` resource manages the lifecycle of a system hook.
+
+Use `token_wo` and `signing_token_wo` with an ephemeral input, together with `token_wo_version` and `signing_token_wo_version`, to keep the hook secrets out of Terraform plan and state. Write-only arguments require Terraform 1.11 or later. Change the version marker to update the value; changes to the value alone do not produce a plan difference. Every update sends the configured value, including updates to other attributes when the version marker is unchanged.
 
 **Upstream API**: [GitLab REST API docs](https://docs.gitlab.com/api/system_hooks/)
 
@@ -36,15 +39,21 @@ resource "gitlab_system_hook" "example" {
 
 ### Optional
 
+> **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
+
 - `description` (String) Description of the hook.
 - `enable_ssl_verification` (Boolean) Do SSL verification when triggering the hook.
 - `merge_requests_events` (Boolean) Trigger hook on merge requests events.
 - `name` (String) Name of the hook.
 - `push_events` (Boolean) When true, the hook fires on push events.
 - `repository_update_events` (Boolean) Trigger hook on repository update events.
-- `signing_token` (String, Sensitive) Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `webhook_signing_token`, on by default). Write-only — the value is never returned by the API and is not available for imported resources.
+- `signing_token` (String, Sensitive) Secret used to sign webhook payloads (HMAC-SHA256, sent as the `X-Gitlab-Signature` header). Requires GitLab 19.0 or later (feature flag `webhook_signing_token`, on by default). The value is never returned by the API and is not available for imported resources. Conflicts with `signing_token_wo`. This attribute persists the value in state.
+- `signing_token_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Write-only secret used to sign webhook payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later and GitLab 19.0 or later. Conflicts with `signing_token`. Change `signing_token_wo_version` to update the remote value.
+- `signing_token_wo_version` (String) Non-empty change marker for `signing_token_wo`, stored in state. Change this string to publish a new signing token. Every update sends `signing_token_wo`, even when this marker is unchanged.
 - `tag_push_events` (Boolean) When true, the hook fires on new tags being pushed.
-- `token` (String, Sensitive) Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources.
+- `token` (String, Sensitive) Secret token to validate received payloads; this isn't returned in the response. This attribute is not available for imported resources. Conflicts with `token_wo`. This attribute persists the value in state.
+- `token_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Write-only secret token to validate received payloads, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `token`. Change `token_wo_version` to update the remote value.
+- `token_wo_version` (String) Non-empty change marker for `token_wo`, stored in state. Change this string to publish a new token. Every update sends `token_wo`, even when this marker is unchanged.
 
 ### Read-Only
 

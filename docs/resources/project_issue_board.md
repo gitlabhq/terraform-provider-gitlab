@@ -55,6 +55,11 @@ resource "gitlab_project_issue_board" "this" {
     milestone_id = gitlab_project_milestone.example.milestone_id
   }
 
+  lists {
+    # System-defined status ID (1 = To do). Requires a GitLab EE license.
+    status_id = 1
+  }
+
   depends_on = [
     gitlab_project_membership.example
   ]
@@ -90,6 +95,7 @@ Optional:
 - `iteration_id` (Number) The ID of the iteration the list should be scoped to. Requires a GitLab EE license.
 - `label_id` (Number) The ID of the label the list should be scoped to. Requires a GitLab EE license.
 - `milestone_id` (Number) The ID of the milestone the list should be scoped to. Requires a GitLab EE license.
+- `status_id` (Number) The ID of the status the list should be scoped to. Requires a GitLab EE license.
 
 Read-Only:
 

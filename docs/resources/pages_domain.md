@@ -4,12 +4,15 @@ page_title: "gitlab_pages_domain Resource - terraform-provider-gitlab"
 subcategory: ""
 description: |-
   The gitlab_pages_domain resource allows connecting custom domains and TLS certificates in GitLab Pages.
+  Use key_wo with an ephemeral input, together with key_wo_version, to keep the certificate key out of Terraform plan and state. Write-only arguments require Terraform 1.11 or later. Change the version marker to update the value; changes to the value alone do not produce a plan difference. Every update sends the configured value, including updates to other attributes when the version marker is unchanged.
   Upstream API: GitLab REST API docs https://docs.gitlab.com/api/pages_domains/
 ---
 
 # gitlab_pages_domain (Resource)
 
 The `gitlab_pages_domain` resource allows connecting custom domains and TLS certificates in GitLab Pages.
+
+Use `key_wo` with an ephemeral input, together with `key_wo_version`, to keep the certificate key out of Terraform plan and state. Write-only arguments require Terraform 1.11 or later. Change the version marker to update the value; changes to the value alone do not produce a plan difference. Every update sends the configured value, including updates to other attributes when the version marker is unchanged.
 
 **Upstream API**: [GitLab REST API docs](https://docs.gitlab.com/api/pages_domains/)
 
@@ -44,10 +47,14 @@ resource "gitlab_pages_domain" "manual_certificate" {
 
 ### Optional
 
+> **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
+
 - `auto_ssl_enabled` (Boolean) Enables [automatic generation](https://docs.gitlab.com/user/project/pages/custom_domains_ssl_tls_certification/lets_encrypt_integration/) of SSL certificates issued by Let’s Encrypt for custom domains. When this is set to "true", certificate can't be provided.
 - `certificate` (String) The certificate in PEM format with intermediates following in most specific to least specific order.
 - `expired` (Boolean) Whether the certificate is expired.
-- `key` (String) The certificate key in PEM format.
+- `key` (String, Sensitive) The certificate key in PEM format. Conflicts with `key_wo`. This attribute persists the value in state.
+- `key_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Write-only certificate key in PEM format, omitted from Terraform plan and state. Requires Terraform 1.11 or later. Conflicts with `key`. Change `key_wo_version` to update the remote value.
+- `key_wo_version` (String) Non-empty change marker for `key_wo`, stored in state. Change this string to publish a new key. Every update sends `key_wo`, even when this marker is unchanged.
 
 ### Read-Only
 

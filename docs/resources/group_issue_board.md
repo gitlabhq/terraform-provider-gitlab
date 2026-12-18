@@ -26,7 +26,7 @@ resource "gitlab_group" "example" {
 }
 
 // Basic example
-resource "gitlab_group_issue_board" "issue_board" {
+resource "gitlab_group_issue_board" "basic" {
   group = gitlab_group.example.id
   name  = "issue board 6"
 }
@@ -38,11 +38,21 @@ resource "gitlab_group_label" "label" {
 }
 
 // Example with all optional EE attributes
-resource "gitlab_group_issue_board" "issue_board" {
+resource "gitlab_group_issue_board" "all_attributes" {
   group        = gitlab_group.example.id
   name         = "issue board 6"
   milestone_id = 4
   labels       = [gitlab_group_label.label.label_id]
+}
+
+// Example with a status list (requires a GitLab EE license; system-defined status ID 1 = To do)
+resource "gitlab_group_issue_board" "status_lists" {
+  group = gitlab_group.example.id
+  name  = "issue board 7"
+
+  lists {
+    status_id = 1
+  }
 }
 ```
 
@@ -71,6 +81,7 @@ Optional:
 
 - `label_id` (Number) The ID of the label the list should be scoped to.
 - `position` (Number) The explicit position of the list within the board, zero based.
+- `status_id` (Number) The ID of the status the list should be scoped to. Requires a GitLab EE license.
 
 Read-Only:
 

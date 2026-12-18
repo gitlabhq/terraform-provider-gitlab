@@ -6,6 +6,7 @@ description: |-
   The gitlab_project_job_token_scope resource manages the CI/CD Job Token scope in a project.
   Any projects added to the CI/CD Job Token scope outside of TF will be untouched by the resource.
   ~> Conflicts with the use of gitlab_project_job_token_scopes when used on the same project. Use one or the other to ensure the desired state.
+  ~> Do not manage the same allowlist entry with gitlab_project_fine_grained_token_scope. To migrate an entry to fine-grained permissions, use a moved block to gitlab_project_fine_grained_token_scope (Terraform 1.8 or later).
   Upstream API: GitLab REST API docs https://docs.gitlab.com/api/project_job_token_scopes/
 ---
 
@@ -15,6 +16,8 @@ The `gitlab_project_job_token_scope` resource manages the CI/CD Job Token scope 
 Any projects added to the CI/CD Job Token scope outside of TF will be untouched by the resource.
 
 ~> Conflicts with the use of `gitlab_project_job_token_scopes` when used on the same project. Use one or the other to ensure the desired state.
+
+~> Do not manage the same allowlist entry with `gitlab_project_fine_grained_token_scope`. To migrate an entry to fine-grained permissions, use a `moved` block to `gitlab_project_fine_grained_token_scope` (Terraform 1.8 or later).
 
 **Upstream API**: [GitLab REST API docs](https://docs.gitlab.com/api/project_job_token_scopes/)
 
